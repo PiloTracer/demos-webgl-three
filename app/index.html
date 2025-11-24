@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Galaxy Explorer - Enhanced WebGL Three.js Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: #000;
+            color: #fff;
+        }
+
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        #info-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(100, 200, 255, 0.4);
+            backdrop-filter: blur(15px);
+            max-width: 320px;
+            z-index: 100;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.15);
+        }
+
+        #info-panel h1 {
+            font-size: 1.6em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #00d4ff, #ff00ea, #ffaa00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        #info-panel p {
+            font-size: 0.85em;
+            line-height: 1.6;
+            color: #bbb;
+            margin-bottom: 6px;
+        }
+
+        #info-panel strong {
+            color: #00d4ff;
+        }
+
+        #stats {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            border: 1px solid rgba(100, 200, 255, 0.4);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.15);
+        }
+
+        #controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(100, 200, 255, 0.4);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.15);
+            width: 280px;
+        }
+
+        #controls h2 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #00d4ff;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            padding-bottom: 8px;
+        }
+
+        #controls h3 {
+            font-size: 1em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #ff00ea;
+            font-weight: 600;
+        }
+
+        .control-group {
+            margin-bottom: 18px;
+        }
+
+        .control-group label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.85em;
+            color: #aaddff;
+        }
+
+        .control-group label .value {
+            color: #00ff9d;
+            font-weight: 600;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(100, 200, 255, 0.2);
+            outline: none;
+            accent-color: #00d4ff;
+        }
+
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4ff, #0080ff);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .control-group input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4ff, #0080ff);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .control-group button {
+            background: linear-gradient(135deg, #00d4ff, #0080ff);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            width: 100%;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .control-group button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .control-group button:active {
+            transform: translateY(0);
+        }
+
+        #loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2em;
+            z-index: 200;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px 60px;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 212, 255, 0.5);
+        }
+
+        .spinner {
+            border: 5px solid rgba(100, 200, 255, 0.2);
+            border-top: 5px solid #00d4ff;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Scrollbar styling */
+        #controls::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #controls::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+        }
+
+        #controls::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.5);
+            border-radius: 4px;
+        }
+
+        #controls::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 212, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div id="loading">
+        <div class="spinner"></div>
+        <div>Initializing Cosmic Realm...</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div id="info-panel">
+        <h1>🌌 Cosmic Explorer</h1>
+        <p><strong>Mouse Controls:</strong></p>
+        <p>🖱️ Left Drag: Orbit Camera</p>
+        <p>🖱️ Right Drag: Pan View</p>
+        <p>🖱️ Scroll: Zoom In/Out</p>
+        <p>⌨️ Space: Pause/Resume</p>
+        <p><strong>3D Objects:</strong></p>
+        <p>☀️ Sun with Lens Flare</p>
+        <p>🪐 4 Textured Planets</p>
+        <p>🌙 Orbiting Moons!</p>
+        <p>☄️ Comets with Glowing Tails!</p>
+        <p>💍 Planetary Rings</p>
+        <p>🌑 300 Asteroids</p>
+        <p>🛸 Space Station</p>
+        <p>✨ 30,000 Stars</p>
+        <p>☁️ 150 3D Nebula Clouds!</p>
+    </div>
+
+    <div id="stats">
+        <div>FPS: <span id="fps">0</span></div>
+        <div>Stars: <span id="star-count">0</span></div>
+        <div>Particles: <span id="particle-count">0</span></div>
+        <div>Camera: <span id="camera-pos">0, 0, 0</span></div>
+    </div>
+
+    <div id="controls">
+        <h2>⚙️ Control Panel</h2>
+
+        <h3>🎬 Animation</h3>
+        <div class="control-group">
+            <label>
+                <span>Rotation Speed</span>
+                <span class="value" id="rotation-speed-val">0.5</span>
+            </label>
+            <input type="range" id="rotation-speed" min="0" max="2" step="0.1" value="0.5">
+        </div>
+
+        <h3>💡 Lighting</h3>
+        <div class="control-group">
+            <label>
+                <span>Ambient Light</span>
+                <span class="value" id="ambient-light-val">0.1</span>
+            </label>
+            <input type="range" id="ambient-light" min="0" max="3" step="0.05" value="0.1">
+        </div>
+
+        <div class="control-group">
+            <label>
+                <span>Sun Light Intensity</span>
+                <span class="value" id="sun-light-val">0.5</span>
+            </label>
+            <input type="range" id="sun-light" min="0" max="15" step="0.25" value="0.5">
+        </div>
+
+        <div class="control-group">
+            <label>
+                <span>Planet Emissive</span>
+                <span class="value" id="planet-emissive-val">0.1</span>
+            </label>
+            <input type="range" id="planet-emissive" min="0" max="3" step="0.05" value="0.1">
+        </div>
+
+        <h3>✨ Luminosity</h3>
+        <div class="control-group">
+            <label>
+                <span>Star Luminosity</span>
+                <span class="value" id="star-luminosity-val">0.3</span>
+            </label>
+            <input type="range" id="star-luminosity" min="0" max="5" step="0.05" value="0.3">
+        </div>
+
+        <div class="control-group">
+            <label>
+                <span>Nebula Luminosity</span>
+                <span class="value" id="nebula-luminosity-val">0.2</span>
+            </label>
+            <input type="range" id="nebula-luminosity" min="0" max="5" step="0.05" value="0.2">
+        </div>
+
+        <div class="control-group">
+            <label>
+                <span>Exposure Level</span>
+                <span class="value" id="exposure-val">0.8</span>
+            </label>
+            <input type="range" id="exposure" min="0.1" max="5" step="0.05" value="0.8">
+        </div>
+
+        <h3>🎨 Effects</h3>
+        <div class="control-group">
+            <label>
+                <span>Bloom Intensity</span>
+                <span class="value" id="bloom-intensity-val">0.5</span>
+            </label>
+            <input type="range" id="bloom-intensity" min="0" max="6" step="0.1" value="0.5">
+        </div>
+
+        <div class="control-group">
+            <label>
+                <span>Cloud Density</span>
+                <span class="value" id="particle-density-val">0.3</span>
+            </label>
+            <input type="range" id="particle-density" min="0" max="3" step="0.05" value="0.3">
+        </div>
+
+        <h3>🎮 Actions</h3>
+        <div class="control-group">
+            <button id="regenerate-btn">🔄 Regenerate Galaxy</button>
+        </div>
+        <div class="control-group">
+            <button id="camera-reset-btn">📷 Reset Camera</button>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script type="module" src="./app.js"></script>
+
+    <script>
+        // Update slider value displays
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            const valueDisplay = document.getElementById(slider.id + '-val');
+            if (valueDisplay) {
+                slider.addEventListener('input', (e) => {
+                    valueDisplay.textContent = parseFloat(e.target.value).toFixed(1);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

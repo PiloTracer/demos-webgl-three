@@ -1,0 +1,31 @@
+# Multi-stage build for optimized production image
+FROM nginx:alpine
+
+# Set working directory
+WORKDIR /usr/share/nginx/html
+
+# Remove default nginx static assets
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copy custom nginx configuration
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Copy application files
+COPY index.html .
+COPY app.js .
+
+# Add healthcheck
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget --quiet --tries=1 --spider http://localhost/health || exit 1
+
+# Expose port 80
+EXPOSE 80
+
+# Labels for metadata
+LABEL maintainer="Cosmic Galaxy Explorer Enhanced"
+LABEL description="WebGL Three.js Enhanced Galaxy Visualization with 3D Objects, PBR Materials, Lens Flare, and Advanced Lighting"
+LABEL version="2.0"
+LABEL features="planets,asteroids,space-station,pbr-materials,lens-flare,shadows,post-processing"
+
+# Start nginx in foreground
+CMD ["nginx", "-g", "daemon off;"]

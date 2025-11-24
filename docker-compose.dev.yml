@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  cosmic-galaxy:
+    build:
+      context: ./app
+      dockerfile: Dockerfile.dev
+    container_name: cosmic-galaxy-explorer
+    ports:
+      - "6969:80"
+    restart: unless-stopped
+    environment:
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - galaxy-network
+    labels:
+      - "com.example.description=Cosmic Galaxy Explorer - WebGL Three.js Demo"
+      - "com.example.service=webgl-threejs-demo"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  galaxy-network:
+    driver: bridge
+    name: cosmic-network

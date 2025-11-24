@@ -1,0 +1,934 @@
+
+front-cards   | 2025-11-21 01:04:33.384 |  GET /dashboard 200 in 40ms (compile: 5ms, render: 35ms)
+front-cards   | 2025-11-21 01:04:33.822 |  GET /api/auth/user 200 in 128ms (compile: 56ms, render: 73ms)
+api-server    | 2025-11-21 01:04:33.837 | {"level":30,"time":1763708673837,"pid":140,"hostname":"40fa11218e34","reqId":"req-6","req":{"method":"GET","url":"/api/v1/projects","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":48630},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:33.850 | {"level":30,"time":1763708673847,"pid":140,"hostname":"40fa11218e34","reqId":"req-7","req":{"method":"OPTIONS","url":"/api/v1/projects/ensure-default","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":48624},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:33.852 | {"level":30,"time":1763708673852,"pid":140,"hostname":"40fa11218e34","reqId":"req-7","res":{"statusCode":204},"responseTime":1.2386879995465279,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:33.854 | {"level":30,"time":1763708673852,"pid":140,"hostname":"40fa11218e34","reqId":"req-8","req":{"method":"OPTIONS","url":"/api/v1/projects/ensure-default","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":48612},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:33.854 | {"level":30,"time":1763708673854,"pid":140,"hostname":"40fa11218e34","reqId":"req-8","res":{"statusCode":204},"responseTime":1.3556369990110397,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:33.857 | {"level":30,"time":1763708673855,"pid":140,"hostname":"40fa11218e34","reqId":"req-9","req":{"method":"POST","url":"/api/v1/projects/ensure-default","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":48632},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:33.858 | {"level":30,"time":1763708673858,"pid":140,"hostname":"40fa11218e34","reqId":"req-a","req":{"method":"POST","url":"/api/v1/projects/ensure-default","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":48604},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:33.917 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:33.917 |   id: '2',
+api-server    | 2025-11-21 01:04:33.917 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.917 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:33.917 | }
+api-server    | 2025-11-21 01:04:33.917 | [getProjects] userId: invoketheoracle@gmail.com user: {
+api-server    | 2025-11-21 01:04:33.917 |   id: '2',
+api-server    | 2025-11-21 01:04:33.917 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.917 |   username: 'invoketheoracle',
+api-server    | 2025-11-21 01:04:33.917 |   displayName: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:33.917 | }
+api-server    | 2025-11-21 01:04:33.918 | prisma:client Prisma Client call: +17786ms
+api-server    | 2025-11-21 01:04:33.919 | prisma:client prisma.project.findMany({
+api-server    | 2025-11-21 01:04:33.919 |   where: {
+api-server    | 2025-11-21 01:04:33.919 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.919 |   },
+api-server    | 2025-11-21 01:04:33.919 |   orderBy: [
+api-server    | 2025-11-21 01:04:33.919 |     {
+api-server    | 2025-11-21 01:04:33.919 |       isDefault: "desc"
+api-server    | 2025-11-21 01:04:33.919 |     },
+api-server    | 2025-11-21 01:04:33.919 |     {
+api-server    | 2025-11-21 01:04:33.919 |       createdAt: "asc"
+api-server    | 2025-11-21 01:04:33.919 |     }
+api-server    | 2025-11-21 01:04:33.919 |   ]
+api-server    | 2025-11-21 01:04:33.919 | }) +1ms
+api-server    | 2025-11-21 01:04:33.920 | prisma:client Generated request: +1ms
+api-server    | 2025-11-21 01:04:33.921 | prisma:client {
+api-server    | 2025-11-21 01:04:33.921 |   "modelName": "Project",
+api-server    | 2025-11-21 01:04:33.921 |   "action": "findMany",
+api-server    | 2025-11-21 01:04:33.921 |   "query": {
+api-server    | 2025-11-21 01:04:33.921 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.921 |       "where": {
+api-server    | 2025-11-21 01:04:33.921 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.921 |       },
+api-server    | 2025-11-21 01:04:33.921 |       "orderBy": [
+api-server    | 2025-11-21 01:04:33.921 |         {
+api-server    | 2025-11-21 01:04:33.921 |           "isDefault": "desc"
+api-server    | 2025-11-21 01:04:33.921 |         },
+api-server    | 2025-11-21 01:04:33.921 |         {
+api-server    | 2025-11-21 01:04:33.921 |           "createdAt": "asc"
+api-server    | 2025-11-21 01:04:33.921 |         }
+api-server    | 2025-11-21 01:04:33.921 |       ]
+api-server    | 2025-11-21 01:04:33.921 |     },
+api-server    | 2025-11-21 01:04:33.921 |     "selection": {
+api-server    | 2025-11-21 01:04:33.921 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.921 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.921 |     }
+api-server    | 2025-11-21 01:04:33.921 |   }
+api-server    | 2025-11-21 01:04:33.921 | }
+api-server    | 2025-11-21 01:04:33.921 |  +1ms
+api-server    | 2025-11-21 01:04:33.921 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:33.924 | prisma:query SELECT 1
+api-server    | 2025-11-21 01:04:33.926 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:33.926 |   id: '2',
+api-server    | 2025-11-21 01:04:33.926 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.926 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:33.926 | }
+api-server    | 2025-11-21 01:04:33.926 | [ensureDefaultProject] Starting for userId: invoketheoracle@gmail.com user: {
+api-server    | 2025-11-21 01:04:33.926 |   id: '2',
+api-server    | 2025-11-21 01:04:33.926 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.926 |   username: 'invoketheoracle',
+api-server    | 2025-11-21 01:04:33.926 |   displayName: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:33.926 | }
+api-server    | 2025-11-21 01:04:33.926 | prisma:query SELECT "public"."projects"."id", "public"."projects"."user_id", "public"."projects"."name", "public"."projects"."is_default", "public"."projects"."created_at", "public"."projects"."updated_at" FROM "public"."projects" WHERE "public"."projects"."user_id" = $1 ORDER BY "public"."projects"."is_default" DESC, "public"."projects"."created_at" ASC OFFSET $2
+api-server    | 2025-11-21 01:04:33.926 | prisma:client Prisma Client call: +4ms
+api-server    | 2025-11-21 01:04:33.926 | prisma:client prisma.user.findUnique({
+api-server    | 2025-11-21 01:04:33.926 |   where: {
+api-server    | 2025-11-21 01:04:33.926 |     id: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.926 |   }
+api-server    | 2025-11-21 01:04:33.926 | }) +0ms
+api-server    | 2025-11-21 01:04:33.926 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:33.926 | prisma:client {
+api-server    | 2025-11-21 01:04:33.926 |   "modelName": "User",
+api-server    | 2025-11-21 01:04:33.926 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:33.926 |   "query": {
+api-server    | 2025-11-21 01:04:33.926 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.926 |       "where": {
+api-server    | 2025-11-21 01:04:33.926 |         "id": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.926 |       }
+api-server    | 2025-11-21 01:04:33.926 |     },
+api-server    | 2025-11-21 01:04:33.926 |     "selection": {
+api-server    | 2025-11-21 01:04:33.926 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.926 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.926 |     }
+api-server    | 2025-11-21 01:04:33.926 |   }
+api-server    | 2025-11-21 01:04:33.926 | }
+api-server    | 2025-11-21 01:04:33.926 |  +0ms
+api-server    | 2025-11-21 01:04:33.926 | prisma:client:libraryEngine sending request, this.libraryStarted: true +1ms
+api-server    | 2025-11-21 01:04:33.927 | prisma:client Prisma Client call: +1ms
+api-server    | 2025-11-21 01:04:33.928 | prisma:client prisma.userProjectSelection.findUnique({
+api-server    | 2025-11-21 01:04:33.928 |   where: {
+api-server    | 2025-11-21 01:04:33.928 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.928 |   }
+api-server    | 2025-11-21 01:04:33.928 | }) +1ms
+api-server    | 2025-11-21 01:04:33.928 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:33.929 | prisma:client {
+api-server    | 2025-11-21 01:04:33.929 |   "modelName": "UserProjectSelection",
+api-server    | 2025-11-21 01:04:33.929 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:33.929 |   "query": {
+api-server    | 2025-11-21 01:04:33.929 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.929 |       "where": {
+api-server    | 2025-11-21 01:04:33.929 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.929 |       }
+api-server    | 2025-11-21 01:04:33.929 |     },
+api-server    | 2025-11-21 01:04:33.929 |     "selection": {
+api-server    | 2025-11-21 01:04:33.929 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.929 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.929 |     }
+api-server    | 2025-11-21 01:04:33.929 |   }
+api-server    | 2025-11-21 01:04:33.929 | }
+api-server    | 2025-11-21 01:04:33.929 |  +0ms
+api-server    | 2025-11-21 01:04:33.930 | prisma:client:libraryEngine sending request, this.libraryStarted: true +1ms
+api-server    | 2025-11-21 01:04:33.930 | prisma:client Prisma Client call: +1ms
+api-server    | 2025-11-21 01:04:33.931 | prisma:client prisma.project.findFirst({
+api-server    | 2025-11-21 01:04:33.931 |   where: {
+api-server    | 2025-11-21 01:04:33.931 |     userId: "invoketheoracle@gmail.com",
+api-server    | 2025-11-21 01:04:33.931 |     isDefault: true
+api-server    | 2025-11-21 01:04:33.931 |   }
+api-server    | 2025-11-21 01:04:33.931 | }) +1ms
+api-server    | 2025-11-21 01:04:33.931 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:33.931 | prisma:client {
+api-server    | 2025-11-21 01:04:33.931 |   "modelName": "Project",
+api-server    | 2025-11-21 01:04:33.931 |   "action": "findFirst",
+api-server    | 2025-11-21 01:04:33.931 |   "query": {
+api-server    | 2025-11-21 01:04:33.931 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.931 |       "where": {
+api-server    | 2025-11-21 01:04:33.931 |         "userId": "invoketheoracle@gmail.com",
+api-server    | 2025-11-21 01:04:33.931 |         "isDefault": true
+api-server    | 2025-11-21 01:04:33.931 |       }
+api-server    | 2025-11-21 01:04:33.931 |     },
+api-server    | 2025-11-21 01:04:33.931 |     "selection": {
+api-server    | 2025-11-21 01:04:33.931 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.931 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.931 |     }
+api-server    | 2025-11-21 01:04:33.931 |   }
+api-server    | 2025-11-21 01:04:33.931 | }
+api-server    | 2025-11-21 01:04:33.931 |  +0ms
+api-server    | 2025-11-21 01:04:33.931 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:33.932 | prisma:query SELECT "public"."users"."id", "public"."users"."email", "public"."users"."name", "public"."users"."oauth_id", "public"."users"."created_at", "public"."users"."updated_at" FROM "public"."users" WHERE ("public"."users"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:33.932 | prisma:query SELECT "public"."user_project_selections"."user_id", "public"."user_project_selections"."project_id", "public"."user_project_selections"."selected_at" FROM "public"."user_project_selections" WHERE ("public"."user_project_selections"."user_id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:33.933 | {"level":30,"time":1763708673933,"pid":140,"hostname":"40fa11218e34","reqId":"req-6","res":{"statusCode":200},"responseTime":95.75655800104141,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:33.938 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:33.938 |   id: '2',
+api-server    | 2025-11-21 01:04:33.938 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.938 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:33.938 | }
+api-server    | 2025-11-21 01:04:33.938 | [ensureDefaultProject] Starting for userId: invoketheoracle@gmail.com user: {
+api-server    | 2025-11-21 01:04:33.938 |   id: '2',
+api-server    | 2025-11-21 01:04:33.938 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.938 |   username: 'invoketheoracle',
+api-server    | 2025-11-21 01:04:33.938 |   displayName: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:33.938 | }
+api-server    | 2025-11-21 01:04:33.938 | prisma:client Prisma Client call: +5ms
+api-server    | 2025-11-21 01:04:33.938 | prisma:client prisma.user.findUnique({
+api-server    | 2025-11-21 01:04:33.938 |   where: {
+api-server    | 2025-11-21 01:04:33.938 |     id: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.938 |   }
+api-server    | 2025-11-21 01:04:33.938 | }) +0ms
+api-server    | 2025-11-21 01:04:33.938 | prisma:client Generated request: +1ms
+api-server    | 2025-11-21 01:04:33.938 | prisma:client {
+api-server    | 2025-11-21 01:04:33.939 |   "modelName": "User",
+api-server    | 2025-11-21 01:04:33.939 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:33.939 |   "query": {
+api-server    | 2025-11-21 01:04:33.939 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.939 |       "where": {
+api-server    | 2025-11-21 01:04:33.939 |         "id": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.939 |       }
+api-server    | 2025-11-21 01:04:33.939 |     },
+api-server    | 2025-11-21 01:04:33.939 |     "selection": {
+api-server    | 2025-11-21 01:04:33.939 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.939 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.939 |     }
+api-server    | 2025-11-21 01:04:33.939 |   }
+api-server    | 2025-11-21 01:04:33.939 | }
+api-server    | 2025-11-21 01:04:33.939 |  +0ms
+api-server    | 2025-11-21 01:04:33.939 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:33.944 | prisma:query SELECT "public"."projects"."id", "public"."projects"."user_id", "public"."projects"."name", "public"."projects"."is_default", "public"."projects"."created_at", "public"."projects"."updated_at" FROM "public"."projects" WHERE ("public"."projects"."user_id" = $1 AND "public"."projects"."is_default" = $2) LIMIT $3 OFFSET $4
+api-server    | 2025-11-21 01:04:33.945 | prisma:query SELECT "public"."users"."id", "public"."users"."email", "public"."users"."name", "public"."users"."oauth_id", "public"."users"."created_at", "public"."users"."updated_at" FROM "public"."users" WHERE ("public"."users"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:33.945 | prisma:client Prisma Client call: +8ms
+api-server    | 2025-11-21 01:04:33.945 | prisma:client prisma.userProjectSelection.findUnique({
+api-server    | 2025-11-21 01:04:33.945 |   where: {
+api-server    | 2025-11-21 01:04:33.945 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.945 |   }
+api-server    | 2025-11-21 01:04:33.945 | }) +0ms
+api-server    | 2025-11-21 01:04:33.946 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:33.946 | prisma:client {
+api-server    | 2025-11-21 01:04:33.946 |   "modelName": "UserProjectSelection",
+api-server    | 2025-11-21 01:04:33.946 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:33.946 |   "query": {
+api-server    | 2025-11-21 01:04:33.946 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.946 |       "where": {
+api-server    | 2025-11-21 01:04:33.946 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.946 |       }
+api-server    | 2025-11-21 01:04:33.946 |     },
+api-server    | 2025-11-21 01:04:33.946 |     "selection": {
+api-server    | 2025-11-21 01:04:33.946 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.946 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.946 |     }
+api-server    | 2025-11-21 01:04:33.946 |   }
+api-server    | 2025-11-21 01:04:33.946 | }
+api-server    | 2025-11-21 01:04:33.946 |  +0ms
+api-server    | 2025-11-21 01:04:33.946 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:33.946 | prisma:client Prisma Client call: +1ms
+api-server    | 2025-11-21 01:04:33.946 | prisma:client prisma.project.findFirst({
+api-server    | 2025-11-21 01:04:33.946 |   where: {
+api-server    | 2025-11-21 01:04:33.946 |     userId: "invoketheoracle@gmail.com",
+api-server    | 2025-11-21 01:04:33.946 |     isDefault: true
+api-server    | 2025-11-21 01:04:33.946 |   }
+api-server    | 2025-11-21 01:04:33.946 | }) +0ms
+api-server    | 2025-11-21 01:04:33.946 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:33.946 | prisma:client {
+api-server    | 2025-11-21 01:04:33.946 |   "modelName": "Project",
+api-server    | 2025-11-21 01:04:33.946 |   "action": "findFirst",
+api-server    | 2025-11-21 01:04:33.946 |   "query": {
+api-server    | 2025-11-21 01:04:33.946 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.946 |       "where": {
+api-server    | 2025-11-21 01:04:33.946 |         "userId": "invoketheoracle@gmail.com",
+api-server    | 2025-11-21 01:04:33.946 |         "isDefault": true
+api-server    | 2025-11-21 01:04:33.946 |       }
+api-server    | 2025-11-21 01:04:33.946 |     },
+api-server    | 2025-11-21 01:04:33.946 |     "selection": {
+api-server    | 2025-11-21 01:04:33.946 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.946 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.946 |     }
+api-server    | 2025-11-21 01:04:33.946 |   }
+api-server    | 2025-11-21 01:04:33.946 | }
+api-server    | 2025-11-21 01:04:33.946 |  +0ms
+api-server    | 2025-11-21 01:04:33.946 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:33.950 | {"level":30,"time":1763708673948,"pid":140,"hostname":"40fa11218e34","reqId":"req-b","req":{"method":"GET","url":"/api/v1/projects","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":41010},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:33.953 | prisma:query SELECT 1
+api-server    | 2025-11-21 01:04:33.953 | prisma:query SELECT "public"."projects"."id", "public"."projects"."user_id", "public"."projects"."name", "public"."projects"."is_default", "public"."projects"."created_at", "public"."projects"."updated_at" FROM "public"."projects" WHERE ("public"."projects"."user_id" = $1 AND "public"."projects"."is_default" = $2) LIMIT $3 OFFSET $4
+api-server    | 2025-11-21 01:04:33.954 | prisma:query SELECT "public"."user_project_selections"."user_id", "public"."user_project_selections"."project_id", "public"."user_project_selections"."selected_at" FROM "public"."user_project_selections" WHERE ("public"."user_project_selections"."user_id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:33.954 | [ensureDefaultProject] Success: {
+api-server    | 2025-11-21 01:04:33.954 |   id: 'f81210ae-4b27-40ed-9b74-c68063d81b50',
+api-server    | 2025-11-21 01:04:33.954 |   userId: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.954 |   name: 'default',
+api-server    | 2025-11-21 01:04:33.954 |   isDefault: true,
+api-server    | 2025-11-21 01:04:33.954 |   createdAt: 2025-11-21T07:04:16.112Z,
+api-server    | 2025-11-21 01:04:33.954 |   updatedAt: 2025-11-21T07:04:16.112Z
+api-server    | 2025-11-21 01:04:33.954 | }
+api-server    | 2025-11-21 01:04:33.955 | {"level":30,"time":1763708673955,"pid":140,"hostname":"40fa11218e34","reqId":"req-9","res":{"statusCode":200},"responseTime":99.4974079951644,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:33.957 | prisma:client Prisma Client call: +11ms
+api-server    | 2025-11-21 01:04:33.957 | prisma:client prisma.userProjectSelection.findUnique({
+api-server    | 2025-11-21 01:04:33.957 |   where: {
+api-server    | 2025-11-21 01:04:33.957 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.957 |   }
+api-server    | 2025-11-21 01:04:33.957 | }) +0ms
+api-server    | 2025-11-21 01:04:33.957 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:33.957 | prisma:client {
+api-server    | 2025-11-21 01:04:33.957 |   "modelName": "UserProjectSelection",
+api-server    | 2025-11-21 01:04:33.957 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:33.957 |   "query": {
+api-server    | 2025-11-21 01:04:33.957 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.957 |       "where": {
+api-server    | 2025-11-21 01:04:33.957 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.957 |       }
+api-server    | 2025-11-21 01:04:33.957 |     },
+api-server    | 2025-11-21 01:04:33.957 |     "selection": {
+api-server    | 2025-11-21 01:04:33.957 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.957 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.957 |     }
+api-server    | 2025-11-21 01:04:33.957 |   }
+api-server    | 2025-11-21 01:04:33.957 | }
+api-server    | 2025-11-21 01:04:33.957 |  +0ms
+api-server    | 2025-11-21 01:04:33.957 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:33.960 | prisma:query SELECT "public"."user_project_selections"."user_id", "public"."user_project_selections"."project_id", "public"."user_project_selections"."selected_at" FROM "public"."user_project_selections" WHERE ("public"."user_project_selections"."user_id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:33.960 | [ensureDefaultProject] Success: {
+api-server    | 2025-11-21 01:04:33.960 |   id: 'f81210ae-4b27-40ed-9b74-c68063d81b50',
+api-server    | 2025-11-21 01:04:33.960 |   userId: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.960 |   name: 'default',
+api-server    | 2025-11-21 01:04:33.960 |   isDefault: true,
+api-server    | 2025-11-21 01:04:33.960 |   createdAt: 2025-11-21T07:04:16.112Z,
+api-server    | 2025-11-21 01:04:33.960 |   updatedAt: 2025-11-21T07:04:16.112Z
+api-server    | 2025-11-21 01:04:33.960 | }
+api-server    | 2025-11-21 01:04:33.962 | {"level":30,"time":1763708673961,"pid":140,"hostname":"40fa11218e34","reqId":"req-a","res":{"statusCode":200},"responseTime":102.48680099844933,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:33.975 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:33.975 |   id: '2',
+api-server    | 2025-11-21 01:04:33.975 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.975 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:33.975 | }
+api-server    | 2025-11-21 01:04:33.975 | prisma:client Prisma Client call: +18ms
+api-server    | 2025-11-21 01:04:33.975 | prisma:client prisma.project.findMany({
+api-server    | 2025-11-21 01:04:33.975 |   where: {
+api-server    | 2025-11-21 01:04:33.975 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.975 |   },
+api-server    | 2025-11-21 01:04:33.975 |   orderBy: [
+api-server    | 2025-11-21 01:04:33.975 |     {
+api-server    | 2025-11-21 01:04:33.975 | [getProjects] userId: invoketheoracle@gmail.com user: {
+api-server    | 2025-11-21 01:04:33.975 |   id: '2',
+api-server    | 2025-11-21 01:04:33.975 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.975 |   username: 'invoketheoracle',
+api-server    | 2025-11-21 01:04:33.975 |   displayName: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:33.975 | }
+api-server    | 2025-11-21 01:04:33.976 |       isDefault: "desc"
+api-server    | 2025-11-21 01:04:33.976 |     },
+api-server    | 2025-11-21 01:04:33.976 |     {
+api-server    | 2025-11-21 01:04:33.976 |       createdAt: "asc"
+api-server    | 2025-11-21 01:04:33.976 |     }
+api-server    | 2025-11-21 01:04:33.976 |   ]
+api-server    | 2025-11-21 01:04:33.976 | }) +0ms
+api-server    | 2025-11-21 01:04:33.976 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:33.976 | prisma:client {
+api-server    | 2025-11-21 01:04:33.976 |   "modelName": "Project",
+api-server    | 2025-11-21 01:04:33.976 |   "action": "findMany",
+api-server    | 2025-11-21 01:04:33.976 |   "query": {
+api-server    | 2025-11-21 01:04:33.976 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.976 |       "where": {
+api-server    | 2025-11-21 01:04:33.976 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.976 |       },
+api-server    | 2025-11-21 01:04:33.976 |       "orderBy": [
+api-server    | 2025-11-21 01:04:33.976 |         {
+api-server    | 2025-11-21 01:04:33.976 |           "isDefault": "desc"
+api-server    | 2025-11-21 01:04:33.976 |         },
+api-server    | 2025-11-21 01:04:33.976 |         {
+api-server    | 2025-11-21 01:04:33.976 |           "createdAt": "asc"
+api-server    | 2025-11-21 01:04:33.976 |         }
+api-server    | 2025-11-21 01:04:33.976 |       ]
+api-server    | 2025-11-21 01:04:33.976 |     },
+api-server    | 2025-11-21 01:04:33.976 |     "selection": {
+api-server    | 2025-11-21 01:04:33.976 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.976 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.976 |     }
+api-server    | 2025-11-21 01:04:33.976 |   }
+api-server    | 2025-11-21 01:04:33.976 | }
+api-server    | 2025-11-21 01:04:33.976 |  +0ms
+api-server    | 2025-11-21 01:04:33.976 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:33.977 | prisma:query SELECT "public"."projects"."id", "public"."projects"."user_id", "public"."projects"."name", "public"."projects"."is_default", "public"."projects"."created_at", "public"."projects"."updated_at" FROM "public"."projects" WHERE "public"."projects"."user_id" = $1 ORDER BY "public"."projects"."is_default" DESC, "public"."projects"."created_at" ASC OFFSET $2
+api-server    | 2025-11-21 01:04:33.978 | prisma:client Prisma Client call: +3ms
+api-server    | 2025-11-21 01:04:33.978 | prisma:client prisma.userProjectSelection.findUnique({
+api-server    | 2025-11-21 01:04:33.978 |   where: {
+api-server    | 2025-11-21 01:04:33.978 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.978 |   }
+api-server    | 2025-11-21 01:04:33.978 | }) +0ms
+api-server    | 2025-11-21 01:04:33.978 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:33.978 | prisma:client {
+api-server    | 2025-11-21 01:04:33.978 |   "modelName": "UserProjectSelection",
+api-server    | 2025-11-21 01:04:33.978 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:33.978 |   "query": {
+api-server    | 2025-11-21 01:04:33.978 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.978 |       "where": {
+api-server    | 2025-11-21 01:04:33.978 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.978 |       }
+api-server    | 2025-11-21 01:04:33.978 |     },
+api-server    | 2025-11-21 01:04:33.978 |     "selection": {
+api-server    | 2025-11-21 01:04:33.978 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.978 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.978 |     }
+api-server    | 2025-11-21 01:04:33.978 |   }
+api-server    | 2025-11-21 01:04:33.978 | }
+api-server    | 2025-11-21 01:04:33.978 |  +0ms
+api-server    | 2025-11-21 01:04:33.978 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:33.979 | prisma:query SELECT "public"."user_project_selections"."user_id", "public"."user_project_selections"."project_id", "public"."user_project_selections"."selected_at" FROM "public"."user_project_selections" WHERE ("public"."user_project_selections"."user_id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:33.980 | {"level":30,"time":1763708673979,"pid":140,"hostname":"40fa11218e34","reqId":"req-b","res":{"statusCode":200},"responseTime":30.25994500517845,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:33.981 | {"level":30,"time":1763708673980,"pid":140,"hostname":"40fa11218e34","reqId":"req-c","req":{"method":"GET","url":"/api/v1/projects","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":48604},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:33.998 | prisma:client Prisma Client call: +20ms
+api-server    | 2025-11-21 01:04:33.998 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:33.998 |   id: '2',
+api-server    | 2025-11-21 01:04:33.998 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.998 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:33.998 | }
+api-server    | 2025-11-21 01:04:33.998 | [getProjects] userId: invoketheoracle@gmail.com user: {
+api-server    | 2025-11-21 01:04:33.998 |   id: '2',
+api-server    | 2025-11-21 01:04:33.998 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:33.998 |   username: 'invoketheoracle',
+api-server    | 2025-11-21 01:04:33.998 |   displayName: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:33.998 | }
+api-server    | 2025-11-21 01:04:33.999 | prisma:client prisma.project.findMany({
+api-server    | 2025-11-21 01:04:33.999 |   where: {
+api-server    | 2025-11-21 01:04:33.999 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.999 |   },
+api-server    | 2025-11-21 01:04:33.999 |   orderBy: [
+api-server    | 2025-11-21 01:04:33.999 |     {
+api-server    | 2025-11-21 01:04:33.999 |       isDefault: "desc"
+api-server    | 2025-11-21 01:04:33.999 |     },
+api-server    | 2025-11-21 01:04:33.999 |     {
+api-server    | 2025-11-21 01:04:33.999 |       createdAt: "asc"
+api-server    | 2025-11-21 01:04:33.999 |     }
+api-server    | 2025-11-21 01:04:33.999 |   ]
+api-server    | 2025-11-21 01:04:33.999 | }) +0ms
+api-server    | 2025-11-21 01:04:33.999 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:33.999 | prisma:client {
+api-server    | 2025-11-21 01:04:33.999 |   "modelName": "Project",
+api-server    | 2025-11-21 01:04:33.999 |   "action": "findMany",
+api-server    | 2025-11-21 01:04:33.999 |   "query": {
+api-server    | 2025-11-21 01:04:33.999 |     "arguments": {
+api-server    | 2025-11-21 01:04:33.999 |       "where": {
+api-server    | 2025-11-21 01:04:33.999 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:33.999 |       },
+api-server    | 2025-11-21 01:04:33.999 |       "orderBy": [
+api-server    | 2025-11-21 01:04:33.999 |         {
+api-server    | 2025-11-21 01:04:33.999 |           "isDefault": "desc"
+api-server    | 2025-11-21 01:04:33.999 |         },
+api-server    | 2025-11-21 01:04:33.999 |         {
+api-server    | 2025-11-21 01:04:33.999 |           "createdAt": "asc"
+api-server    | 2025-11-21 01:04:33.999 |         }
+api-server    | 2025-11-21 01:04:33.999 |       ]
+api-server    | 2025-11-21 01:04:33.999 |     },
+api-server    | 2025-11-21 01:04:33.999 |     "selection": {
+api-server    | 2025-11-21 01:04:33.999 |       "$composites": true,
+api-server    | 2025-11-21 01:04:33.999 |       "$scalars": true
+api-server    | 2025-11-21 01:04:33.999 |     }
+api-server    | 2025-11-21 01:04:33.999 |   }
+api-server    | 2025-11-21 01:04:33.999 | }
+api-server    | 2025-11-21 01:04:33.999 |  +0ms
+api-server    | 2025-11-21 01:04:33.999 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.000 | prisma:client Prisma Client call: +2ms
+api-server    | 2025-11-21 01:04:34.000 | prisma:client prisma.userProjectSelection.findUnique({
+api-server    | 2025-11-21 01:04:34.000 |   where: {
+api-server    | 2025-11-21 01:04:34.000 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.000 |   }
+api-server    | 2025-11-21 01:04:34.000 | }) +0ms
+api-server    | 2025-11-21 01:04:34.000 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.000 | prisma:client {
+api-server    | 2025-11-21 01:04:34.000 |   "modelName": "UserProjectSelection",
+api-server    | 2025-11-21 01:04:34.000 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:34.000 |   "query": {
+api-server    | 2025-11-21 01:04:34.000 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.000 |       "where": {
+api-server    | 2025-11-21 01:04:34.000 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.000 |       }
+api-server    | 2025-11-21 01:04:34.000 |     },
+api-server    | 2025-11-21 01:04:34.000 |     "selection": {
+api-server    | 2025-11-21 01:04:34.000 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.000 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.000 |     }
+api-server    | 2025-11-21 01:04:34.000 |   }
+api-server    | 2025-11-21 01:04:34.000 | }
+api-server    | 2025-11-21 01:04:34.000 |  +0ms
+api-server    | 2025-11-21 01:04:34.000 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.000 | prisma:query SELECT "public"."projects"."id", "public"."projects"."user_id", "public"."projects"."name", "public"."projects"."is_default", "public"."projects"."created_at", "public"."projects"."updated_at" FROM "public"."projects" WHERE "public"."projects"."user_id" = $1 ORDER BY "public"."projects"."is_default" DESC, "public"."projects"."created_at" ASC OFFSET $2
+api-server    | 2025-11-21 01:04:34.001 | prisma:query SELECT "public"."user_project_selections"."user_id", "public"."user_project_selections"."project_id", "public"."user_project_selections"."selected_at" FROM "public"."user_project_selections" WHERE ("public"."user_project_selections"."user_id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:34.001 | {"level":30,"time":1763708674001,"pid":140,"hostname":"40fa11218e34","reqId":"req-c","res":{"statusCode":200},"responseTime":20.682954996824265,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:34.002 | {"level":30,"time":1763708674002,"pid":140,"hostname":"40fa11218e34","reqId":"req-d","req":{"method":"GET","url":"/api/v1/projects","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":41010},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:34.025 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:34.025 |   id: '2',
+api-server    | 2025-11-21 01:04:34.025 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:34.025 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:34.025 | }
+api-server    | 2025-11-21 01:04:34.026 | [getProjects] userId: invoketheoracle@gmail.com user: {
+api-server    | 2025-11-21 01:04:34.027 | prisma:client Prisma Client call: +26ms
+api-server    | 2025-11-21 01:04:34.027 | prisma:client prisma.project.findMany({
+api-server    | 2025-11-21 01:04:34.027 |   where: {
+api-server    | 2025-11-21 01:04:34.027 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.027 |   },
+api-server    | 2025-11-21 01:04:34.027 |   orderBy: [
+api-server    | 2025-11-21 01:04:34.027 |     {
+api-server    | 2025-11-21 01:04:34.027 |       isDefault: "desc"
+api-server    | 2025-11-21 01:04:34.027 |     },
+api-server    | 2025-11-21 01:04:34.027 |     {
+api-server    | 2025-11-21 01:04:34.027 |       createdAt: "asc"
+api-server    | 2025-11-21 01:04:34.027 |     }
+api-server    | 2025-11-21 01:04:34.027 |   ]
+api-server    | 2025-11-21 01:04:34.027 | }) +1ms
+api-server    | 2025-11-21 01:04:34.027 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.027 | prisma:client {
+api-server    | 2025-11-21 01:04:34.027 |   "modelName": "Project",
+api-server    | 2025-11-21 01:04:34.027 |   "action": "findMany",
+api-server    | 2025-11-21 01:04:34.027 |   "query": {
+api-server    | 2025-11-21 01:04:34.027 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.027 |       "where": {
+api-server    | 2025-11-21 01:04:34.027 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.027 |       },
+api-server    | 2025-11-21 01:04:34.027 |       "orderBy": [
+api-server    | 2025-11-21 01:04:34.027 |         {
+api-server    | 2025-11-21 01:04:34.027 |           "isDefault": "desc"
+api-server    | 2025-11-21 01:04:34.027 |         },
+api-server    | 2025-11-21 01:04:34.027 |         {
+api-server    | 2025-11-21 01:04:34.027 |           "createdAt": "asc"
+api-server    | 2025-11-21 01:04:34.027 |         }
+api-server    | 2025-11-21 01:04:34.027 |       ]
+api-server    | 2025-11-21 01:04:34.027 |     },
+api-server    | 2025-11-21 01:04:34.027 |     "selection": {
+api-server    | 2025-11-21 01:04:34.027 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.027 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.027 |     }
+api-server    | 2025-11-21 01:04:34.027 |   }
+api-server    | 2025-11-21 01:04:34.027 | }
+api-server    | 2025-11-21 01:04:34.027 |  +0ms
+api-server    | 2025-11-21 01:04:34.027 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.027 |   id: '2',
+api-server    | 2025-11-21 01:04:34.027 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:34.027 |   username: 'invoketheoracle',
+api-server    | 2025-11-21 01:04:34.027 |   displayName: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:34.027 | }
+api-server    | 2025-11-21 01:04:34.028 | prisma:query SELECT "public"."projects"."id", "public"."projects"."user_id", "public"."projects"."name", "public"."projects"."is_default", "public"."projects"."created_at", "public"."projects"."updated_at" FROM "public"."projects" WHERE "public"."projects"."user_id" = $1 ORDER BY "public"."projects"."is_default" DESC, "public"."projects"."created_at" ASC OFFSET $2
+api-server    | 2025-11-21 01:04:34.029 | prisma:client Prisma Client call: +2ms
+api-server    | 2025-11-21 01:04:34.029 | prisma:client prisma.userProjectSelection.findUnique({
+api-server    | 2025-11-21 01:04:34.029 |   where: {
+api-server    | 2025-11-21 01:04:34.029 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.029 |   }
+api-server    | 2025-11-21 01:04:34.029 | }) +0ms
+api-server    | 2025-11-21 01:04:34.029 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.029 | prisma:client {
+api-server    | 2025-11-21 01:04:34.029 |   "modelName": "UserProjectSelection",
+api-server    | 2025-11-21 01:04:34.029 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:34.029 |   "query": {
+api-server    | 2025-11-21 01:04:34.029 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.029 |       "where": {
+api-server    | 2025-11-21 01:04:34.029 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.029 |       }
+api-server    | 2025-11-21 01:04:34.029 |     },
+api-server    | 2025-11-21 01:04:34.029 |     "selection": {
+api-server    | 2025-11-21 01:04:34.029 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.029 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.029 |     }
+api-server    | 2025-11-21 01:04:34.029 |   }
+api-server    | 2025-11-21 01:04:34.029 | }
+api-server    | 2025-11-21 01:04:34.029 |  +0ms
+api-server    | 2025-11-21 01:04:34.029 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.030 | prisma:query SELECT "public"."user_project_selections"."user_id", "public"."user_project_selections"."project_id", "public"."user_project_selections"."selected_at" FROM "public"."user_project_selections" WHERE ("public"."user_project_selections"."user_id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:34.031 | {"level":30,"time":1763708674031,"pid":140,"hostname":"40fa11218e34","reqId":"req-d","res":{"statusCode":200},"responseTime":28.162928998470306,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:34.032 | {"level":30,"time":1763708674032,"pid":140,"hostname":"40fa11218e34","reqId":"req-e","req":{"method":"GET","url":"/api/v1/projects","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":48604},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:34.051 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:34.051 |   id: '2',
+api-server    | 2025-11-21 01:04:34.051 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:34.051 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:34.051 | }
+api-server    | 2025-11-21 01:04:34.051 | [getProjects] userId: invoketheoracle@gmail.com user: {
+api-server    | 2025-11-21 01:04:34.051 |   id: '2',
+api-server    | 2025-11-21 01:04:34.051 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:34.051 |   username: 'invoketheoracle',
+api-server    | 2025-11-21 01:04:34.051 |   displayName: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:34.051 | }
+api-server    | 2025-11-21 01:04:34.051 | prisma:client Prisma Client call: +22ms
+api-server    | 2025-11-21 01:04:34.051 | prisma:client prisma.project.findMany({
+api-server    | 2025-11-21 01:04:34.051 |   where: {
+api-server    | 2025-11-21 01:04:34.051 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.051 |   },
+api-server    | 2025-11-21 01:04:34.051 |   orderBy: [
+api-server    | 2025-11-21 01:04:34.051 |     {
+api-server    | 2025-11-21 01:04:34.051 |       isDefault: "desc"
+api-server    | 2025-11-21 01:04:34.051 |     },
+api-server    | 2025-11-21 01:04:34.051 |     {
+api-server    | 2025-11-21 01:04:34.051 |       createdAt: "asc"
+api-server    | 2025-11-21 01:04:34.051 |     }
+api-server    | 2025-11-21 01:04:34.051 |   ]
+api-server    | 2025-11-21 01:04:34.051 | }) +0ms
+api-server    | 2025-11-21 01:04:34.051 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.052 | prisma:client {
+api-server    | 2025-11-21 01:04:34.052 |   "modelName": "Project",
+api-server    | 2025-11-21 01:04:34.052 |   "action": "findMany",
+api-server    | 2025-11-21 01:04:34.052 |   "query": {
+api-server    | 2025-11-21 01:04:34.052 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.052 |       "where": {
+api-server    | 2025-11-21 01:04:34.052 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.052 |       },
+api-server    | 2025-11-21 01:04:34.052 |       "orderBy": [
+api-server    | 2025-11-21 01:04:34.052 |         {
+api-server    | 2025-11-21 01:04:34.052 |           "isDefault": "desc"
+api-server    | 2025-11-21 01:04:34.052 |         },
+api-server    | 2025-11-21 01:04:34.052 |         {
+api-server    | 2025-11-21 01:04:34.052 |           "createdAt": "asc"
+api-server    | 2025-11-21 01:04:34.052 |         }
+api-server    | 2025-11-21 01:04:34.052 |       ]
+api-server    | 2025-11-21 01:04:34.052 |     },
+api-server    | 2025-11-21 01:04:34.052 |     "selection": {
+api-server    | 2025-11-21 01:04:34.052 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.052 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.052 |     }
+api-server    | 2025-11-21 01:04:34.052 |   }
+api-server    | 2025-11-21 01:04:34.052 | }
+api-server    | 2025-11-21 01:04:34.052 |  +1ms
+api-server    | 2025-11-21 01:04:34.052 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.054 | prisma:query SELECT "public"."projects"."id", "public"."projects"."user_id", "public"."projects"."name", "public"."projects"."is_default", "public"."projects"."created_at", "public"."projects"."updated_at" FROM "public"."projects" WHERE "public"."projects"."user_id" = $1 ORDER BY "public"."projects"."is_default" DESC, "public"."projects"."created_at" ASC OFFSET $2
+api-server    | 2025-11-21 01:04:34.055 | prisma:client Prisma Client call: +3ms
+api-server    | 2025-11-21 01:04:34.056 | prisma:client prisma.userProjectSelection.findUnique({
+api-server    | 2025-11-21 01:04:34.056 |   where: {
+api-server    | 2025-11-21 01:04:34.056 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.056 |   }
+api-server    | 2025-11-21 01:04:34.056 | }) +0ms
+api-server    | 2025-11-21 01:04:34.056 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.056 | prisma:client {
+api-server    | 2025-11-21 01:04:34.056 |   "modelName": "UserProjectSelection",
+api-server    | 2025-11-21 01:04:34.056 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:34.056 |   "query": {
+api-server    | 2025-11-21 01:04:34.056 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.056 |       "where": {
+api-server    | 2025-11-21 01:04:34.056 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.056 |       }
+api-server    | 2025-11-21 01:04:34.056 |     },
+api-server    | 2025-11-21 01:04:34.056 |     "selection": {
+api-server    | 2025-11-21 01:04:34.056 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.056 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.056 |     }
+api-server    | 2025-11-21 01:04:34.056 |   }
+api-server    | 2025-11-21 01:04:34.056 | }
+api-server    | 2025-11-21 01:04:34.056 |  +0ms
+api-server    | 2025-11-21 01:04:34.056 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.057 | prisma:query SELECT "public"."user_project_selections"."user_id", "public"."user_project_selections"."project_id", "public"."user_project_selections"."selected_at" FROM "public"."user_project_selections" WHERE ("public"."user_project_selections"."user_id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:34.059 | {"level":30,"time":1763708674057,"pid":140,"hostname":"40fa11218e34","reqId":"req-e","res":{"statusCode":200},"responseTime":25.711070001125336,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:34.059 | {"level":30,"time":1763708674058,"pid":140,"hostname":"40fa11218e34","reqId":"req-f","req":{"method":"GET","url":"/api/v1/projects","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":41010},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:34.083 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:34.083 |   id: '2',
+api-server    | 2025-11-21 01:04:34.083 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:34.083 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:34.083 | }
+api-server    | 2025-11-21 01:04:34.083 | [getProjects] userId: invoketheoracle@gmail.com user: {
+api-server    | 2025-11-21 01:04:34.083 |   id: '2',
+api-server    | 2025-11-21 01:04:34.083 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:34.083 |   username: 'invoketheoracle',
+api-server    | 2025-11-21 01:04:34.083 |   displayName: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:34.083 | }
+api-server    | 2025-11-21 01:04:34.084 | prisma:client Prisma Client call: +28ms
+api-server    | 2025-11-21 01:04:34.084 | prisma:client prisma.project.findMany({
+api-server    | 2025-11-21 01:04:34.084 |   where: {
+api-server    | 2025-11-21 01:04:34.084 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.084 |   },
+api-server    | 2025-11-21 01:04:34.084 |   orderBy: [
+api-server    | 2025-11-21 01:04:34.084 |     {
+api-server    | 2025-11-21 01:04:34.084 |       isDefault: "desc"
+api-server    | 2025-11-21 01:04:34.084 |     },
+api-server    | 2025-11-21 01:04:34.084 |     {
+api-server    | 2025-11-21 01:04:34.084 |       createdAt: "asc"
+api-server    | 2025-11-21 01:04:34.084 |     }
+api-server    | 2025-11-21 01:04:34.084 |   ]
+api-server    | 2025-11-21 01:04:34.084 | }) +1ms
+api-server    | 2025-11-21 01:04:34.084 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.084 | prisma:client {
+api-server    | 2025-11-21 01:04:34.084 |   "modelName": "Project",
+api-server    | 2025-11-21 01:04:34.084 |   "action": "findMany",
+api-server    | 2025-11-21 01:04:34.084 |   "query": {
+api-server    | 2025-11-21 01:04:34.084 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.084 |       "where": {
+api-server    | 2025-11-21 01:04:34.084 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.084 |       },
+api-server    | 2025-11-21 01:04:34.084 |       "orderBy": [
+api-server    | 2025-11-21 01:04:34.084 |         {
+api-server    | 2025-11-21 01:04:34.084 |           "isDefault": "desc"
+api-server    | 2025-11-21 01:04:34.084 |         },
+api-server    | 2025-11-21 01:04:34.084 |         {
+api-server    | 2025-11-21 01:04:34.084 |           "createdAt": "asc"
+api-server    | 2025-11-21 01:04:34.084 |         }
+api-server    | 2025-11-21 01:04:34.084 |       ]
+api-server    | 2025-11-21 01:04:34.084 |     },
+api-server    | 2025-11-21 01:04:34.084 |     "selection": {
+api-server    | 2025-11-21 01:04:34.084 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.084 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.084 |     }
+api-server    | 2025-11-21 01:04:34.084 |   }
+api-server    | 2025-11-21 01:04:34.084 | }
+api-server    | 2025-11-21 01:04:34.084 |  +0ms
+api-server    | 2025-11-21 01:04:34.084 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.087 | prisma:query SELECT "public"."projects"."id", "public"."projects"."user_id", "public"."projects"."name", "public"."projects"."is_default", "public"."projects"."created_at", "public"."projects"."updated_at" FROM "public"."projects" WHERE "public"."projects"."user_id" = $1 ORDER BY "public"."projects"."is_default" DESC, "public"."projects"."created_at" ASC OFFSET $2
+api-server    | 2025-11-21 01:04:34.088 | prisma:client Prisma Client call: +3ms
+api-server    | 2025-11-21 01:04:34.088 | prisma:client prisma.userProjectSelection.findUnique({
+api-server    | 2025-11-21 01:04:34.088 |   where: {
+api-server    | 2025-11-21 01:04:34.088 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.088 |   }
+api-server    | 2025-11-21 01:04:34.088 | }) +1ms
+api-server    | 2025-11-21 01:04:34.088 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.088 | prisma:client {
+api-server    | 2025-11-21 01:04:34.088 |   "modelName": "UserProjectSelection",
+api-server    | 2025-11-21 01:04:34.088 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:34.088 |   "query": {
+api-server    | 2025-11-21 01:04:34.088 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.088 |       "where": {
+api-server    | 2025-11-21 01:04:34.088 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.088 |       }
+api-server    | 2025-11-21 01:04:34.088 |     },
+api-server    | 2025-11-21 01:04:34.088 |     "selection": {
+api-server    | 2025-11-21 01:04:34.088 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.088 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.088 |     }
+api-server    | 2025-11-21 01:04:34.088 |   }
+api-server    | 2025-11-21 01:04:34.088 | }
+api-server    | 2025-11-21 01:04:34.088 |  +0ms
+api-server    | 2025-11-21 01:04:34.088 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.090 | prisma:query SELECT "public"."user_project_selections"."user_id", "public"."user_project_selections"."project_id", "public"."user_project_selections"."selected_at" FROM "public"."user_project_selections" WHERE ("public"."user_project_selections"."user_id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:34.091 | {"level":30,"time":1763708674091,"pid":140,"hostname":"40fa11218e34","reqId":"req-f","res":{"statusCode":200},"responseTime":32.33680300414562,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:34.091 | {"level":30,"time":1763708674091,"pid":140,"hostname":"40fa11218e34","reqId":"req-g","req":{"method":"GET","url":"/api/v1/projects","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":48604},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:34.122 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:34.122 |   id: '2',
+api-server    | 2025-11-21 01:04:34.122 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:34.122 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:34.122 | }
+api-server    | 2025-11-21 01:04:34.123 | prisma:client Prisma Client call: +34ms
+api-server    | 2025-11-21 01:04:34.123 | prisma:client prisma.project.findMany({
+api-server    | 2025-11-21 01:04:34.123 |   where: {
+api-server    | 2025-11-21 01:04:34.123 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.123 |   },
+api-server    | 2025-11-21 01:04:34.123 |   orderBy: [
+api-server    | 2025-11-21 01:04:34.123 |     {
+api-server    | 2025-11-21 01:04:34.123 |       isDefault: "desc"
+api-server    | 2025-11-21 01:04:34.123 |     },
+api-server    | 2025-11-21 01:04:34.123 |     {
+api-server    | 2025-11-21 01:04:34.123 |       createdAt: "asc"
+api-server    | 2025-11-21 01:04:34.123 |     }
+api-server    | 2025-11-21 01:04:34.123 |   ]
+api-server    | 2025-11-21 01:04:34.123 | }) +1ms
+api-server    | 2025-11-21 01:04:34.123 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.123 | prisma:client {
+api-server    | 2025-11-21 01:04:34.123 |   "modelName": "Project",
+api-server    | 2025-11-21 01:04:34.123 |   "action": "findMany",
+api-server    | 2025-11-21 01:04:34.123 |   "query": {
+api-server    | 2025-11-21 01:04:34.123 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.123 |       "where": {
+api-server    | 2025-11-21 01:04:34.123 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.123 |       },
+api-server    | 2025-11-21 01:04:34.123 |       "orderBy": [
+api-server    | 2025-11-21 01:04:34.123 |         {
+api-server    | 2025-11-21 01:04:34.123 |           "isDefault": "desc"
+api-server    | 2025-11-21 01:04:34.123 |         },
+api-server    | 2025-11-21 01:04:34.123 |         {
+api-server    | 2025-11-21 01:04:34.123 |           "createdAt": "asc"
+api-server    | 2025-11-21 01:04:34.123 |         }
+api-server    | 2025-11-21 01:04:34.123 |       ]
+api-server    | 2025-11-21 01:04:34.123 |     },
+api-server    | 2025-11-21 01:04:34.123 |     "selection": {
+api-server    | 2025-11-21 01:04:34.123 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.123 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.123 |     }
+api-server    | 2025-11-21 01:04:34.123 |   }
+api-server    | 2025-11-21 01:04:34.123 | }
+api-server    | 2025-11-21 01:04:34.123 |  +0ms
+api-server    | 2025-11-21 01:04:34.123 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.123 | [getProjects] userId: invoketheoracle@gmail.com user: {
+api-server    | 2025-11-21 01:04:34.123 |   id: '2',
+api-server    | 2025-11-21 01:04:34.123 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:34.123 |   username: 'invoketheoracle',
+api-server    | 2025-11-21 01:04:34.123 |   displayName: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:34.123 | }
+api-server    | 2025-11-21 01:04:34.124 | prisma:query SELECT "public"."projects"."id", "public"."projects"."user_id", "public"."projects"."name", "public"."projects"."is_default", "public"."projects"."created_at", "public"."projects"."updated_at" FROM "public"."projects" WHERE "public"."projects"."user_id" = $1 ORDER BY "public"."projects"."is_default" DESC, "public"."projects"."created_at" ASC OFFSET $2
+api-server    | 2025-11-21 01:04:34.125 | prisma:client Prisma Client call: +2ms
+api-server    | 2025-11-21 01:04:34.125 | prisma:client prisma.userProjectSelection.findUnique({
+api-server    | 2025-11-21 01:04:34.125 |   where: {
+api-server    | 2025-11-21 01:04:34.125 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.125 |   }
+api-server    | 2025-11-21 01:04:34.125 | }) +0ms
+api-server    | 2025-11-21 01:04:34.125 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.125 | prisma:client {
+api-server    | 2025-11-21 01:04:34.125 |   "modelName": "UserProjectSelection",
+api-server    | 2025-11-21 01:04:34.125 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:34.125 |   "query": {
+api-server    | 2025-11-21 01:04:34.125 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.125 |       "where": {
+api-server    | 2025-11-21 01:04:34.125 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.125 |       }
+api-server    | 2025-11-21 01:04:34.125 |     },
+api-server    | 2025-11-21 01:04:34.125 |     "selection": {
+api-server    | 2025-11-21 01:04:34.125 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.125 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.125 |     }
+api-server    | 2025-11-21 01:04:34.125 |   }
+api-server    | 2025-11-21 01:04:34.125 | }
+api-server    | 2025-11-21 01:04:34.125 |  +0ms
+api-server    | 2025-11-21 01:04:34.125 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.126 | prisma:query SELECT "public"."user_project_selections"."user_id", "public"."user_project_selections"."project_id", "public"."user_project_selections"."selected_at" FROM "public"."user_project_selections" WHERE ("public"."user_project_selections"."user_id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:34.127 | {"level":30,"time":1763708674127,"pid":140,"hostname":"40fa11218e34","reqId":"req-g","res":{"statusCode":200},"responseTime":35.144415996968746,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:34.128 | {"level":30,"time":1763708674128,"pid":140,"hostname":"40fa11218e34","reqId":"req-h","req":{"method":"GET","url":"/api/v1/projects","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":41010},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:34.147 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:34.147 |   id: '2',
+api-server    | 2025-11-21 01:04:34.147 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:34.147 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:34.147 | }
+api-server    | 2025-11-21 01:04:34.147 | [getProjects] userId: invoketheoracle@gmail.com user: {
+api-server    | 2025-11-21 01:04:34.147 |   id: '2',
+api-server    | 2025-11-21 01:04:34.147 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:34.147 |   username: 'invoketheoracle',
+api-server    | 2025-11-21 01:04:34.147 |   displayName: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:34.147 | }
+api-server    | 2025-11-21 01:04:34.148 | prisma:client Prisma Client call: +22ms
+api-server    | 2025-11-21 01:04:34.148 | prisma:client prisma.project.findMany({
+api-server    | 2025-11-21 01:04:34.148 |   where: {
+api-server    | 2025-11-21 01:04:34.148 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.148 |   },
+api-server    | 2025-11-21 01:04:34.148 |   orderBy: [
+api-server    | 2025-11-21 01:04:34.148 |     {
+api-server    | 2025-11-21 01:04:34.148 |       isDefault: "desc"
+api-server    | 2025-11-21 01:04:34.148 |     },
+api-server    | 2025-11-21 01:04:34.148 |     {
+api-server    | 2025-11-21 01:04:34.148 |       createdAt: "asc"
+api-server    | 2025-11-21 01:04:34.148 |     }
+api-server    | 2025-11-21 01:04:34.148 |   ]
+api-server    | 2025-11-21 01:04:34.148 | }) +1ms
+api-server    | 2025-11-21 01:04:34.148 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.148 | prisma:client {
+api-server    | 2025-11-21 01:04:34.148 |   "modelName": "Project",
+api-server    | 2025-11-21 01:04:34.148 |   "action": "findMany",
+api-server    | 2025-11-21 01:04:34.148 |   "query": {
+api-server    | 2025-11-21 01:04:34.148 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.148 |       "where": {
+api-server    | 2025-11-21 01:04:34.148 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.148 |       },
+api-server    | 2025-11-21 01:04:34.148 |       "orderBy": [
+api-server    | 2025-11-21 01:04:34.148 |         {
+api-server    | 2025-11-21 01:04:34.148 |           "isDefault": "desc"
+api-server    | 2025-11-21 01:04:34.148 |         },
+api-server    | 2025-11-21 01:04:34.148 |         {
+api-server    | 2025-11-21 01:04:34.148 |           "createdAt": "asc"
+api-server    | 2025-11-21 01:04:34.148 |         }
+api-server    | 2025-11-21 01:04:34.148 |       ]
+api-server    | 2025-11-21 01:04:34.148 |     },
+api-server    | 2025-11-21 01:04:34.148 |     "selection": {
+api-server    | 2025-11-21 01:04:34.148 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.148 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.148 |     }
+api-server    | 2025-11-21 01:04:34.148 |   }
+api-server    | 2025-11-21 01:04:34.148 | }
+api-server    | 2025-11-21 01:04:34.148 |  +0ms
+api-server    | 2025-11-21 01:04:34.148 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.150 | prisma:query SELECT "public"."projects"."id", "public"."projects"."user_id", "public"."projects"."name", "public"."projects"."is_default", "public"."projects"."created_at", "public"."projects"."updated_at" FROM "public"."projects" WHERE "public"."projects"."user_id" = $1 ORDER BY "public"."projects"."is_default" DESC, "public"."projects"."created_at" ASC OFFSET $2
+api-server    | 2025-11-21 01:04:34.150 | prisma:query SELECT "public"."user_project_selections"."user_id", "public"."user_project_selections"."project_id", "public"."user_project_selections"."selected_at" FROM "public"."user_project_selections" WHERE ("public"."user_project_selections"."user_id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+api-server    | 2025-11-21 01:04:34.150 | prisma:client Prisma Client call: +1ms
+api-server    | 2025-11-21 01:04:34.150 | prisma:client prisma.userProjectSelection.findUnique({
+api-server    | 2025-11-21 01:04:34.150 |   where: {
+api-server    | 2025-11-21 01:04:34.150 |     userId: "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.150 |   }
+api-server    | 2025-11-21 01:04:34.150 | }) +0ms
+api-server    | 2025-11-21 01:04:34.150 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:34.150 | prisma:client {
+api-server    | 2025-11-21 01:04:34.150 |   "modelName": "UserProjectSelection",
+api-server    | 2025-11-21 01:04:34.150 |   "action": "findUnique",
+api-server    | 2025-11-21 01:04:34.150 |   "query": {
+api-server    | 2025-11-21 01:04:34.150 |     "arguments": {
+api-server    | 2025-11-21 01:04:34.150 |       "where": {
+api-server    | 2025-11-21 01:04:34.150 |         "userId": "invoketheoracle@gmail.com"
+api-server    | 2025-11-21 01:04:34.150 |       }
+api-server    | 2025-11-21 01:04:34.150 |     },
+api-server    | 2025-11-21 01:04:34.150 |     "selection": {
+api-server    | 2025-11-21 01:04:34.150 |       "$composites": true,
+api-server    | 2025-11-21 01:04:34.150 |       "$scalars": true
+api-server    | 2025-11-21 01:04:34.150 |     }
+api-server    | 2025-11-21 01:04:34.150 |   }
+api-server    | 2025-11-21 01:04:34.150 | }
+api-server    | 2025-11-21 01:04:34.150 |  +0ms
+api-server    | 2025-11-21 01:04:34.150 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:34.151 | {"level":30,"time":1763708674151,"pid":140,"hostname":"40fa11218e34","reqId":"req-h","res":{"statusCode":200},"responseTime":22.879213996231556,"msg":"request completed"}
+front-cards   | 2025-11-21 01:04:42.557 |  GET /template-textile 200 in 1810ms (compile: 1659ms, render: 150ms)
+front-cards   | 2025-11-21 01:04:42.988 |  GET /api/auth/user 200 in 110ms (compile: 20ms, render: 89ms)
+api-server    | 2025-11-21 01:04:47.121 | {"level":30,"time":1763708687121,"pid":140,"hostname":"40fa11218e34","reqId":"req-i","req":{"method":"OPTIONS","url":"/api/v1/template-textile/mode","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":48624},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:47.122 | {"level":30,"time":1763708687121,"pid":140,"hostname":"40fa11218e34","reqId":"req-i","res":{"statusCode":204},"responseTime":0.41025999933481216,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:47.123 | {"level":30,"time":1763708687123,"pid":140,"hostname":"40fa11218e34","reqId":"req-j","req":{"method":"GET","url":"/api/v1/template-textile/mode","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":41010},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:47.150 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:47.150 |   id: '2',
+api-server    | 2025-11-21 01:04:47.150 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:47.150 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:47.150 | }
+api-server    | 2025-11-21 01:04:47.167 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:47.167 |   id: '2',
+api-server    | 2025-11-21 01:04:47.167 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:47.167 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:47.167 | }
+api-server    | 2025-11-21 01:04:47.168 | prisma:client prisma.$queryRaw(SELECT 1, []) +13019ms
+api-server    | 2025-11-21 01:04:47.168 | prisma:client Prisma Client call: +0ms
+api-server    | 2025-11-21 01:04:47.168 | prisma:client prisma.$queryRaw({
+api-server    | 2025-11-21 01:04:47.168 |   query: "SELECT 1",
+api-server    | 2025-11-21 01:04:47.168 |   parameters: {
+api-server    | 2025-11-21 01:04:47.168 |     values: "[]",
+api-server    | 2025-11-21 01:04:47.168 |     __prismaRawParameters__: true
+api-server    | 2025-11-21 01:04:47.168 |   }
+api-server    | 2025-11-21 01:04:47.168 | }) +0ms
+api-server    | 2025-11-21 01:04:47.168 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:47.168 | prisma:client {
+api-server    | 2025-11-21 01:04:47.168 |   "action": "queryRaw",
+api-server    | 2025-11-21 01:04:47.168 |   "query": {
+api-server    | 2025-11-21 01:04:47.168 |     "arguments": {
+api-server    | 2025-11-21 01:04:47.168 |       "query": "SELECT 1",
+api-server    | 2025-11-21 01:04:47.168 |       "parameters": "[]"
+api-server    | 2025-11-21 01:04:47.168 |     },
+api-server    | 2025-11-21 01:04:47.168 |     "selection": {}
+api-server    | 2025-11-21 01:04:47.168 |   }
+api-server    | 2025-11-21 01:04:47.168 | }
+api-server    | 2025-11-21 01:04:47.168 |  +0ms
+api-server    | 2025-11-21 01:04:47.168 | prisma:client:libraryEngine sending request, this.libraryStarted: false +0ms
+api-server    | 2025-11-21 01:04:47.168 | prisma:client:libraryEngine library starting +0ms
+api-server    | 2025-11-21 01:04:47.202 | prisma:client:libraryEngine library started +34ms
+api-server    | 2025-11-21 01:04:47.203 | prisma:query SELECT 1
+api-server    | 2025-11-21 01:04:47.224 | Connected to Cassandra cluster
+api-server    | 2025-11-21 01:04:47.249 | Failed to log mode transition: Error: Invalid string representation of Uuid, it should be in the 00000000-0000-0000-0000-000000000000
+api-server    | 2025-11-21 01:04:47.249 |     at Uuid.fromString (/app/node_modules/cassandra-driver/lib/types/uuid.js:45:11)
+api-server    | 2025-11-21 01:04:47.249 |     at CassandraClient.logModeTransition (/app/src/core/cassandra/client.ts:368:27)
+api-server    | 2025-11-21 01:04:47.249 |     at async ModeDetectionService.logModeChange (/app/src/features/template-textile/services/modeDetectionService.ts:247:7)
+api-server    | 2025-11-21 01:04:47.249 |     at async ModeDetectionService.detectMode (/app/src/features/template-textile/services/modeDetectionService.ts:115:7)
+api-server    | 2025-11-21 01:04:47.249 |     at async TemplateController.getStorageMode (/app/src/features/template-textile/controllers/templateController.ts:181:20)
+cassandra     | 2025-11-21 01:04:47.256 | INFO  [Native-Transport-Requests-1] 2025-11-21 07:04:47,252 QueryProcessor.java:700 - Fully upgraded to at least 5.0.6
+api-server    | 2025-11-21 01:04:47.271 | {"level":30,"time":1763708687271,"pid":140,"hostname":"40fa11218e34","reqId":"req-j","res":{"statusCode":200},"responseTime":147.44607999920845,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:47.275 | {"level":30,"time":1763708687275,"pid":140,"hostname":"40fa11218e34","reqId":"req-k","req":{"method":"OPTIONS","url":"/api/v1/template-textile","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":48624},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:47.277 | {"level":30,"time":1763708687277,"pid":140,"hostname":"40fa11218e34","reqId":"req-k","res":{"statusCode":204},"responseTime":0.32463599741458893,"msg":"request completed"}
+api-server    | 2025-11-21 01:04:47.279 | {"level":30,"time":1763708687278,"pid":140,"hostname":"40fa11218e34","reqId":"req-l","req":{"method":"POST","url":"/api/v1/template-textile","hostname":"localhost:7400","remoteAddress":"172.18.0.1","remotePort":41010},"msg":"incoming request"}
+api-server    | 2025-11-21 01:04:47.296 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:47.296 |   id: '2',
+api-server    | 2025-11-21 01:04:47.296 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:47.296 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:47.296 | }
+api-server    | 2025-11-21 01:04:47.311 | [Auth] User authenticated: {
+api-server    | 2025-11-21 01:04:47.311 |   id: '2',
+api-server    | 2025-11-21 01:04:47.311 |   email: 'invoketheoracle@gmail.com',
+api-server    | 2025-11-21 01:04:47.311 |   username: 'invoketheoracle'
+api-server    | 2025-11-21 01:04:47.311 | }
+api-server    | 2025-11-21 01:04:47.311 | [TemplateController] saveTemplate called
+api-server    | 2025-11-21 01:04:47.311 | [TemplateController] User ID: 2
+api-server    | 2025-11-21 01:04:47.311 | [TemplateController] Request body keys: [ 'name', 'templateData', 'resources' ]
+api-server    | 2025-11-21 01:04:47.311 | [TemplateController] Calling unifiedTemplateStorageService.saveTemplate
+api-server    | 2025-11-21 01:04:47.311 | [UnifiedTemplateStorage] saveTemplate called
+api-server    | 2025-11-21 01:04:47.311 | [UnifiedTemplateStorage] User ID: 2
+api-server    | 2025-11-21 01:04:47.311 | [UnifiedTemplateStorage] Template ID: 553f048a-9ebe-4d92-bb17-95efd6a5bc2e
+api-server    | 2025-11-21 01:04:47.312 | prisma:query SELECT 1
+api-server    | 2025-11-21 01:04:47.312 | prisma:client prisma.$queryRaw(SELECT 1, []) +109ms
+api-server    | 2025-11-21 01:04:47.312 | prisma:client Prisma Client call: +1ms
+api-server    | 2025-11-21 01:04:47.312 | prisma:client prisma.$queryRaw({
+api-server    | 2025-11-21 01:04:47.312 |   query: "SELECT 1",
+api-server    | 2025-11-21 01:04:47.312 |   parameters: {
+api-server    | 2025-11-21 01:04:47.312 |     values: "[]",
+api-server    | 2025-11-21 01:04:47.312 |     __prismaRawParameters__: true
+api-server    | 2025-11-21 01:04:47.312 |   }
+api-server    | 2025-11-21 01:04:47.312 | }) +0ms
+api-server    | 2025-11-21 01:04:47.312 | prisma:client Generated request: +0ms
+api-server    | 2025-11-21 01:04:47.312 | prisma:client {
+api-server    | 2025-11-21 01:04:47.312 |   "action": "queryRaw",
+api-server    | 2025-11-21 01:04:47.312 |   "query": {
+api-server    | 2025-11-21 01:04:47.312 |     "arguments": {
+api-server    | 2025-11-21 01:04:47.312 |       "query": "SELECT 1",
+api-server    | 2025-11-21 01:04:47.312 |       "parameters": "[]"
+api-server    | 2025-11-21 01:04:47.312 |     },
+api-server    | 2025-11-21 01:04:47.312 |     "selection": {}
+api-server    | 2025-11-21 01:04:47.312 |   }
+api-server    | 2025-11-21 01:04:47.312 | }
+api-server    | 2025-11-21 01:04:47.312 |  +0ms
+api-server    | 2025-11-21 01:04:47.312 | prisma:client:libraryEngine sending request, this.libraryStarted: true +0ms
+api-server    | 2025-11-21 01:04:47.329 | [UnifiedTemplateStorage] Storage mode: fallback
+api-server    | 2025-11-21 01:04:47.329 | [UnifiedTemplateStorage] Checking if should save to PostgreSQL, mode: fallback
+api-server    | 2025-11-21 01:04:47.329 | [UnifiedTemplateStorage] Mode is fallback - constructing metadata without DB
+api-server    | 2025-11-21 01:04:47.329 | [TemplateController] Template saved successfully: 553f048a-9ebe-4d92-bb17-95efd6a5bc2e
+api-server    | 2025-11-21 01:04:47.329 | {"level":30,"time":1763708687329,"pid":140,"hostname":"40fa11218e34","reqId":"req-l","res":{"statusCode":200},"responseTime":51.473378002643585,"msg":"request completed"}

@@ -1,0 +1,12 @@
+# Docker ignore file
+.git
+.gitignore
+README.md
+.dockerignore
+docker-compose*.yml
+.env
+*.md
+.vscode
+.idea
+node_modules
+npm-debug.log
